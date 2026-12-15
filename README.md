@@ -1,5 +1,5 @@
 <!--
-  panzeyu2013 / panzeyu2013 · GitHub Profile README · v1.1
+  panzeyu2013 / panzeyu2013 · GitHub Profile README · v1.2
   =========================================================
   使用方法：把本文件内容粘贴到仓库 panzeyu2013/panzeyu2013 的 README.md 并 push。
   后续维护：
@@ -31,7 +31,7 @@
 - 📷 业余 **摄影师**：维护自己的影像工作流（Nikon N-RAW / NEF 处理、选片与编目）· *Amateur photographer — Nikon N-RAW / NEF workflows, photo culling & cataloging*
 - 🎭 **昆曲爱好者**：维护 [KunquWiki](https://kunquwiki.tompp.me)，一个公开可协作的昆曲知识与演出信息站 · *Kunqu enthusiast — maintaining KunquWiki, an open collaborative knowledge base & performance calendar*
 
-> **Now** · 最近在做：`KunquWiki` · `dsh-chamber` · `memcurio` · `Gather`
+> **Now** · 最近在做：`KunquWiki` · `dsh-chamber` · `dsh-chamber-mcp` · `dsh-chamber-memcurio` · `Gather`
 
 ---
 
@@ -56,7 +56,7 @@
 
 - [dsh-chamber](https://github.com/panzeyu2013/dsh-chamber) — DeepSeek Harness (dsh) 桌面连接管理器：多服务器 SSH / 认证 Gateway 接入，一个窗口统一导航 · *Desktop connection manager for dsh — multi-server SSH & authenticated gateway*（Swift · TypeScript）
 - [dsh-chamber-mcp](https://github.com/panzeyu2013/dsh-chamber-mcp) — 按工作区注入的 MCP 服务器管理器，dsh 插件，设置界面原生管理 · *Workspace-scoped MCP server manager for dsh*（TypeScript）
-- [memcurio](https://github.com/panzeyu2013/memcurio) — AI 编程 agent 的记忆与上下文管理系统 · *Harness-agnostic memory & context management*（TypeScript · MCP）
+- [dsh-chamber-memcurio](https://github.com/panzeyu2013/dsh-chamber-memcurio) — DeepSeek Harness 原生记忆插件（memcurio）：跨会话、按工作区隔离的持久记忆 · *Native memory plugin for dsh — workspace-scoped persistent memory across sessions*（TypeScript）
 - [TaskWake](https://github.com/panzeyu2013/TaskWake) — Harness 内异步任务插件：发出即忘，完成即醒 · *Async task plugin — dispatch, defer, wake*（TypeScript）
 - [sharelatex-mcp](https://github.com/panzeyu2013/sharelatex-mcp) — 自建 ShareLaTeX 的 MCP 服务器 · *MCP server for self-hosted ShareLaTeX*（Python）
 
@@ -94,7 +94,7 @@
 
 一个**公开可协作**的昆曲知识与演出信息站：剧目、人物、院团、剧场、演出记录。所有编辑以提案形式提交、经审核后发布，力求开放、透明、可追溯。· *An openly collaborative Kunqu knowledge & performance site — every edit proposed, reviewed, then published; open and traceable.*
 
-- 📊 **2900+** 词条 · **356** 剧目 · **438** 人物 · **14** 院团 · *2900+ entries · 356 plays · 438 people · 14 troupes*
+- 📊 **3100+** 词条 · **369** 剧目 · **439** 人物 · **14** 院团 · *3100+ entries · 369 plays · 439 people · 14 troupes*
 - 🔗 https://kunquwiki.tompp.me
 - 💡 非开源 · 社区协作制 · *Not open source · community-driven*
 

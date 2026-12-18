@@ -1,5 +1,5 @@
 <!--
-  panzeyu2013 / panzeyu2013 · GitHub Profile README · v1.2
+  panzeyu2013 / panzeyu2013 · GitHub Profile README · v1.3
   =========================================================
   使用方法：把本文件内容粘贴到仓库 panzeyu2013/panzeyu2013 的 README.md 并 push。
   后续维护：
@@ -7,8 +7,9 @@
      再取消注释下面这行即可（相对路径引用，无需外链图床）：
      <img src="assets/banner.jpg" width="100%" alt="banner" />
      建议：横向 1280×360+ 的自摄作品，压深色蒙版后再叠文字，与深色主题协调。
-  2. 数据卡颜色：title_color / icon_color / text_color / bg_color 可自行微调。
-  3. 二期升级：明暗双主题（<picture> + prefers-color-scheme），见文末注释。
+  2. 数据卡配色：改 scripts/dashboard.mjs 里的 THEMES（dark / light 两套）。
+  3. GitHub Stats 数据区：dashboard/ 下明暗两张 SVG 由 scripts/dashboard.mjs 生成，
+     GitHub Actions 每小时刷新（需仓库 secret METRICS_TOKEN）。
 -->
 
 <div align="center">
@@ -104,18 +105,15 @@
 
 <div align="center">
 
-<img src="https://github-stats-extended.vercel.app/api?username=panzeyu2013&show_icons=true&theme=dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9&card_width=450&line_height=20&show=prs_merged,prs_merged_percentage,all_time_contribs" alt="GitHub Stats" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="dashboard/dashboard-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="dashboard/dashboard-light.svg" />
+  <img src="dashboard/dashboard-light.svg" width="840" alt="panzeyu2013 的 GitHub 数据面板：近一年贡献、月度活跃、语言占比、代表仓库与提交时钟" />
+</picture>
 
-<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=panzeyu2013&layout=compact&langs_count=8&theme=dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&card_width=420" alt="Top Languages" /> <img src="https://streak-stats.demolab.com/?user=panzeyu2013&theme=github-dark-blue&hide_border=true&background=0d1117&card_width=420&card_height=190" alt="GitHub Streak" />
+<sub>数据面板由 [`scripts/dashboard.mjs`](scripts/dashboard.mjs) 生成，GitHub Actions 每小时自动刷新。</sub>
 
 </div>
-
-<!--
-  二期增强（README 内容稳定后再启用，上线前请核对组件官方文档的最新部署地址）：
-  - 成就奖杯：https://github-profile-trophy.vercel.app/?username=panzeyu2013&theme=onedark&no-bg=true&no-frame=true
-  - 活动图：github-readme-activity-graph（github-dark 主题）
-  - 明暗双主题：用 <picture> + prefers-color-scheme 为每张卡提供深浅两套 URL
--->
 
 ---
 

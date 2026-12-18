@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" role="img" aria-label="panzeyu2013 GitHub dashboard">
+<title>panzeyu2013 · GitHub dashboard</title>
+<rect x="0.5" y="0.5" width="839" height="499" rx="14" fill="#ffffff" stroke="#d8dee4"/>
+<rect x="24" y="15" width="26" height="26" rx="8" fill="#0969da"/>
+<text x="37" y="34" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="58" y="33" font-size="13.5" font-weight="400" fill="#59636e" text-anchor="start" ><tspan font-weight="600" fill="#1f2328">panzeyu2013</tspan><tspan fill="#59636e">  /  GitHub dashboard</tspan></text>
+<text x="816" y="32" font-size="11" font-weight="400" fill="#818b98" text-anchor="end" >Updated 2026-12-18</text>
+<line x1="24" y1="50" x2="816" y2="50" stroke="#d8dee4"/>
+<line x1="311" y1="64" x2="311" y2="460" stroke="#d8dee4"/>
+<line x1="587" y1="64" x2="587" y2="460" stroke="#d8dee4"/>
+<text x="24" y="76" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Contributions in the past year</text>
+<text x="23" y="118" font-size="46" font-weight="700" fill="#0969da" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4,475</text>
+<text x="24" y="137" font-size="11" font-weight="400" fill="#818b98" text-anchor="start" >219 active days · incl. private</text>
+<text x="298" y="84" font-size="11" font-weight="400" fill="#59636e" text-anchor="end" >Current streak</text>
+<text x="298" y="102" font-size="16.5" font-weight="400" fill="#1f2328" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4<tspan font-size="11" font-family="system-ui, sans-serif" fill="#818b98"> d</tspan></text>
+<text x="298" y="118" font-size="11" font-weight="400" fill="#59636e" text-anchor="end" >Longest streak</text>
+<text x="298" y="136" font-size="16.5" font-weight="400" fill="#1f2328" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">67<tspan font-size="11" font-family="system-ui, sans-serif" fill="#818b98"> d</tspan></text>
+<line x1="24" y1="154" x2="298" y2="154" stroke="#d8dee4"/>
+<text x="24" y="176" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Commits</text>
+<text x="24" y="196" font-size="18.5" font-weight="400" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" style="font-variant-numeric: tabular-nums">4,429</text>
+<line x1="115.33333333333333" y1="165" x2="115.33333333333333" y2="196" stroke="#d8dee4"/>
+<text x="127.33333333333333" y="176" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Pull requests</text>
+<text x="127.33333333333333" y="196" font-size="18.5" font-weight="400" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" style="font-variant-numeric: tabular-nums">22</text>
+<line x1="206.66666666666666" y1="165" x2="206.66666666666666" y2="196" stroke="#d8dee4"/>
+<text x="218.66666666666666" y="176" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Issues</text>
+<text x="218.66666666666666" y="196" font-size="18.5" font-weight="400" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" style="font-variant-numeric: tabular-nums">7</text>
+<text x="24" y="222" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Stars earned</text>
+<text x="24" y="242" font-size="18.5" font-weight="400" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" style="font-variant-numeric: tabular-nums">19</text>
+<line x1="115.33333333333333" y1="211" x2="115.33333333333333" y2="242" stroke="#d8dee4"/>
+<text x="127.33333333333333" y="222" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Public repos</text>
+<text x="127.33333333333333" y="242" font-size="18.5" font-weight="400" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" style="font-variant-numeric: tabular-nums">13</text>
+<line x1="206.66666666666666" y1="211" x2="206.66666666666666" y2="242" stroke="#d8dee4"/>
+<text x="218.66666666666666" y="222" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Followers</text>
+<text x="218.66666666666666" y="242" font-size="18.5" font-weight="400" fill="#1f2328" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" style="font-variant-numeric: tabular-nums">5</text>
+<line x1="24" y1="258" x2="298" y2="258" stroke="#d8dee4"/>
+<text x="24" y="280" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Monthly activity</text>
+<rect x="24.00" y="339.00" width="18.25" height="1.00" rx="2" fill="#c8daf1"><title>2026-01: 0</title></rect>
+<text x="33.13" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >J</text>
+<rect x="47.25" y="339.00" width="18.25" height="1.00" rx="2" fill="#c8daf1"><title>2026-02: 0</title></rect>
+<text x="56.38" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >F</text>
+<rect x="70.50" y="338.00" width="18.25" height="2.00" rx="2" fill="#c8daf1"><title>2026-03: 18</title></rect>
+<text x="79.63" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >M</text>
+<rect x="93.75" y="333.94" width="18.25" height="6.06" rx="2" fill="#c8daf1"><title>2026-04: 210</title></rect>
+<text x="102.88" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >A</text>
+<rect x="117.00" y="338.00" width="18.25" height="2.00" rx="2" fill="#c8daf1"><title>2026-05: 56</title></rect>
+<text x="126.13" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >M</text>
+<rect x="140.25" y="331.11" width="18.25" height="8.89" rx="2" fill="#c8daf1"><title>2026-06: 308</title></rect>
+<text x="149.38" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >J</text>
+<rect x="163.50" y="336.45" width="18.25" height="3.55" rx="2" fill="#c8daf1"><title>2026-07: 123</title></rect>
+<text x="172.63" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >J</text>
+<rect x="186.75" y="320.23" width="18.25" height="19.77" rx="2" fill="#c8daf1"><title>2026-08: 685</title></rect>
+<text x="195.88" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >A</text>
+<rect x="210.00" y="292.00" width="18.25" height="48.00" rx="2" fill="#c8daf1"><title>2026-09: 1663</title></rect>
+<text x="219.13" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >S</text>
+<rect x="233.25" y="325.63" width="18.25" height="14.37" rx="2" fill="#c8daf1"><title>2026-10: 498</title></rect>
+<text x="242.38" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >O</text>
+<rect x="256.50" y="321.30" width="18.25" height="18.70" rx="2" fill="#c8daf1"><title>2026-11: 648</title></rect>
+<text x="265.63" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >N</text>
+<rect x="279.75" y="332.32" width="18.25" height="7.68" rx="2" fill="#0969da"><title>2026-12: 266</title></rect>
+<text x="288.88" y="353" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="middle" >D</text>
+<line x1="24" y1="370" x2="298" y2="370" stroke="#d8dee4"/>
+<text x="24" y="392" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Top languages · public repos</text>
+<clipPath id="langbar"><rect x="24" y="402" width="274" height="6" rx="3"/></clipPath><g clip-path="url(#langbar)">
+<rect x="24.00" y="402" width="147.70" height="6" fill="#0969da"/>
+<rect x="171.70" y="402" width="83.72" height="6" fill="#8250df"/>
+<rect x="255.42" y="402" width="30.31" height="6" fill="#1a7f37"/>
+<rect x="285.73" y="402" width="12.27" height="6" fill="#d0d7de"/>
+</g>
+<rect x="24" y="421" width="7" height="7" rx="1.5" fill="#0969da"/>
+<text x="36" y="428" font-size="11" font-weight="400" fill="#1f2328" text-anchor="start" >TypeScript</text>
+<text x="155" y="428" font-size="11" font-weight="400" fill="#818b98" text-anchor="end" style="font-variant-numeric: tabular-nums">54%</text>
+<rect x="167" y="421" width="7" height="7" rx="1.5" fill="#8250df"/>
+<text x="179" y="428" font-size="11" font-weight="400" fill="#1f2328" text-anchor="start" >Swift</text>
+<text x="298" y="428" font-size="11" font-weight="400" fill="#818b98" text-anchor="end" style="font-variant-numeric: tabular-nums">31%</text>
+<rect x="24" y="438" width="7" height="7" rx="1.5" fill="#1a7f37"/>
+<text x="36" y="445" font-size="11" font-weight="400" fill="#1f2328" text-anchor="start" >JavaScript</text>
+<text x="155" y="445" font-size="11" font-weight="400" fill="#818b98" text-anchor="end" style="font-variant-numeric: tabular-nums">11%</text>
+<rect x="167" y="438" width="7" height="7" rx="1.5" fill="#d0d7de"/>
+<text x="179" y="445" font-size="11" font-weight="400" fill="#1f2328" text-anchor="start" >Other</text>
+<text x="298" y="445" font-size="11" font-weight="400" fill="#818b98" text-anchor="end" style="font-variant-numeric: tabular-nums">4%</text>
+<text x="324" y="76" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Top repositories</text>
+<text x="574" y="76" font-size="11" font-weight="400" fill="#818b98" text-anchor="end" >by stars</text>
+<text x="324" y="100" font-size="12.5" font-weight="600" fill="#1f2328" text-anchor="start" >dsh-chamber</text>
+<text x="574" y="100" font-size="11.5" font-weight="400" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#0969da" font-size="10.5">★</tspan> 14</text>
+<text x="324" y="116" font-size="10.5" font-weight="400" fill="#818b98" text-anchor="start" >TypeScript · dsh（DeepSeek Harness）桌面连…</text>
+<text x="324" y="139" font-size="12.5" font-weight="600" fill="#1f2328" text-anchor="start" >dsh-chamber-mcp</text>
+<text x="574" y="139" font-size="11.5" font-weight="400" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#0969da" font-size="10.5">★</tspan> 1</text>
+<text x="324" y="155" font-size="10.5" font-weight="400" fill="#818b98" text-anchor="start" >TypeScript · 按工作区注入的 MCP 服务器管理器…</text>
+<text x="324" y="178" font-size="12.5" font-weight="600" fill="#1f2328" text-anchor="start" >dsh-chamber-memcurio</text>
+<text x="574" y="178" font-size="11.5" font-weight="400" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#0969da" font-size="10.5">★</tspan> 1</text>
+<text x="324" y="194" font-size="10.5" font-weight="400" fill="#818b98" text-anchor="start" >TypeScript · DeepSeek Harness 原生记忆插件…</text>
+<text x="324" y="217" font-size="12.5" font-weight="600" fill="#1f2328" text-anchor="start" >nraw-archive</text>
+<text x="574" y="217" font-size="11.5" font-weight="400" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#0969da" font-size="10.5">★</tspan> 1</text>
+<text x="324" y="233" font-size="10.5" font-weight="400" fill="#818b98" text-anchor="start" >C++ · Nikon N-RAW (.NEV) to single-file H…</text>
+<line x1="324" y1="252" x2="574" y2="252" stroke="#d8dee4"/>
+<text x="324" y="278" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Notable contributions</text>
+<text x="574" y="278" font-size="11" font-weight="400" fill="#818b98" text-anchor="end" >merged PRs</text>
+<text x="324" y="302" font-size="12.5" font-weight="600" fill="#1f2328" text-anchor="start" ><tspan fill="#59636e" font-weight="400">openchamber/</tspan>openchamber</text>
+<text x="574" y="302" font-size="11.5" font-weight="400" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#0969da" font-size="10.5">★</tspan> 13.8k</text>
+<text x="324" y="318" font-size="10.5" font-weight="400" fill="#818b98" text-anchor="start" >3 merged PRs</text>
+<text x="324" y="341" font-size="12.5" font-weight="600" fill="#1f2328" text-anchor="start" ><tspan fill="#59636e" font-weight="400">qxcnm/</tspan>Codex-Manager</text>
+<text x="574" y="341" font-size="11.5" font-weight="400" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#0969da" font-size="10.5">★</tspan> 3.1k</text>
+<text x="324" y="357" font-size="10.5" font-weight="400" fill="#818b98" text-anchor="start" >6 merged PRs</text>
+<text x="600" y="76" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Commit clock</text>
+<text x="816" y="76" font-size="11" font-weight="400" fill="#818b98" text-anchor="end" >4,228 commits</text>
+<rect x="600.00" y="107.11" width="7.08" height="14.89" rx="1.5" fill="#c8daf1"><title>0:00 · 173</title></rect>
+<rect x="609.08" y="113.05" width="7.08" height="8.95" rx="1.5" fill="#c8daf1"><title>1:00 · 104</title></rect>
+<rect x="618.17" y="120.00" width="7.08" height="2.00" rx="1.5" fill="#c8daf1"><title>2:00 · 7</title></rect>
+<rect x="627.25" y="120.00" width="7.08" height="2.00" rx="1.5" fill="#c8daf1"><title>3:00 · 8</title></rect>
+<rect x="636.33" y="120.00" width="7.08" height="2.00" rx="1.5" fill="#c8daf1"><title>4:00 · 3</title></rect>
+<rect x="645.42" y="121.00" width="7.08" height="1.00" rx="1.5" fill="#c8daf1"><title>5:00 · 0</title></rect>
+<rect x="654.50" y="120.00" width="7.08" height="2.00" rx="1.5" fill="#c8daf1"><title>6:00 · 4</title></rect>
+<rect x="663.58" y="120.00" width="7.08" height="2.00" rx="1.5" fill="#c8daf1"><title>7:00 · 21</title></rect>
+<rect x="672.67" y="116.32" width="7.08" height="5.68" rx="1.5" fill="#c8daf1"><title>8:00 · 66</title></rect>
+<rect x="681.75" y="108.92" width="7.08" height="13.08" rx="1.5" fill="#c8daf1"><title>9:00 · 152</title></rect>
+<rect x="690.83" y="98.93" width="7.08" height="23.07" rx="1.5" fill="#c8daf1"><title>10:00 · 268</title></rect>
+<rect x="699.92" y="98.59" width="7.08" height="23.41" rx="1.5" fill="#c8daf1"><title>11:00 · 272</title></rect>
+<rect x="709.00" y="106.51" width="7.08" height="15.49" rx="1.5" fill="#c8daf1"><title>12:00 · 180</title></rect>
+<rect x="718.08" y="105.04" width="7.08" height="16.96" rx="1.5" fill="#c8daf1"><title>13:00 · 197</title></rect>
+<rect x="727.17" y="104.18" width="7.08" height="17.82" rx="1.5" fill="#c8daf1"><title>14:00 · 207</title></rect>
+<rect x="736.25" y="89.46" width="7.08" height="32.54" rx="1.5" fill="#c8daf1"><title>15:00 · 378</title></rect>
+<rect x="745.33" y="88.00" width="7.08" height="34.00" rx="1.5" fill="#0969da"><title>16:00 · 395</title></rect>
+<rect x="754.42" y="102.37" width="7.08" height="19.63" rx="1.5" fill="#c8daf1"><title>17:00 · 228</title></rect>
+<rect x="763.50" y="109.78" width="7.08" height="12.22" rx="1.5" fill="#c8daf1"><title>18:00 · 142</title></rect>
+<rect x="772.58" y="102.12" width="7.08" height="19.88" rx="1.5" fill="#c8daf1"><title>19:00 · 231</title></rect>
+<rect x="781.67" y="97.21" width="7.08" height="24.79" rx="1.5" fill="#c8daf1"><title>20:00 · 288</title></rect>
+<rect x="790.75" y="95.06" width="7.08" height="26.94" rx="1.5" fill="#c8daf1"><title>21:00 · 313</title></rect>
+<rect x="799.83" y="96.69" width="7.08" height="25.31" rx="1.5" fill="#c8daf1"><title>22:00 · 294</title></rect>
+<rect x="808.92" y="96.44" width="7.08" height="25.56" rx="1.5" fill="#c8daf1"><title>23:00 · 297</title></rect>
+<text x="600.00" y="135" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="start" >00</text>
+<text x="654.50" y="135" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="start" >06</text>
+<text x="709.00" y="135" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="start" >12</text>
+<text x="763.50" y="135" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="start" >18</text>
+<text x="816" y="135" font-size="9.5" font-weight="400" fill="#818b98" text-anchor="end" >24</text>
+<line x1="600" y1="154" x2="816" y2="154" stroke="#d8dee4"/>
+<text x="600" y="176" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Fun facts</text>
+<g transform="translate(599 189) scale(0.5833)" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
+<text x="617" y="200" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Peak hour</text>
+<text x="816" y="200" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums">16:00</text>
+<g transform="translate(599 214.2) scale(0.5833)" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></g>
+<text x="617" y="225.2" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Night owl · 22–04</text>
+<text x="816" y="225.2" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums">21%</text>
+<g transform="translate(599 239.4) scale(0.5833)" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10.5h16M8 3.5v4M16 3.5v4"/></g>
+<text x="617" y="250.4" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Busiest weekday</text>
+<text x="816" y="250.4" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums">Thursday</text>
+<g transform="translate(599 264.6) scale(0.5833)" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 3.5v5M16 3.5v5M4 12h16"/></g>
+<text x="617" y="275.6" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Weekend share</text>
+<text x="816" y="275.6" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums">24%</text>
+<g transform="translate(599 289.8) scale(0.5833)" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8.5 20h7"/></g>
+<text x="617" y="300.8" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Best day</text>
+<text x="816" y="300.8" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums">246 · Sep 24</text>
+<g transform="translate(599 315) scale(0.5833)" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 16h14M8 5v6M16 13v6"/></g>
+<text x="617" y="326" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Lines changed</text>
+<text x="816" y="326" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#0969da">+4.07M</tspan> −2.13M</text>
+<g transform="translate(599 340.2) scale(0.5833)" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M2.5 12h5.5M16 12h5.5"/></g>
+<text x="617" y="351.2" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Typical commit</text>
+<text x="816" y="351.2" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums">167 lines</text>
+<g transform="translate(599 365.4) scale(0.5833)" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></g>
+<text x="617" y="376.4" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Home base</text>
+<text x="816" y="376.4" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums">dsh-chamber</text>
+<g transform="translate(599 390.6) scale(0.5833)" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M6 8v4a2 2 0 0 0 2 2h8v2"/></g>
+<text x="617" y="401.6" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Contributed to</text>
+<text x="816" y="401.6" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums">3 repos</text>
+<g transform="translate(599 415.79999999999995) scale(0.5833)" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/></g>
+<text x="617" y="426.79999999999995" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >Stars given</text>
+<text x="816" y="426.79999999999995" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums">133</text>
+<g transform="translate(599 441) scale(0.5833)" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5M4 5h13l-2.5 4L17 13H4"/></g>
+<text x="617" y="452" font-size="11" font-weight="400" fill="#59636e" text-anchor="start" >On GitHub since</text>
+<text x="816" y="452" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end" style="font-variant-numeric: tabular-nums">Aug 2018</text>
+<line x1="24" y1="466" x2="816" y2="466" stroke="#d8dee4"/>
+<text x="24" y="484" font-size="10.5" font-weight="400" fill="#818b98" text-anchor="start" >Auto-generated from GitHub GraphQL · updated hourly</text>
+<text x="816" y="484" font-size="10.5" font-weight="400" fill="#818b98" text-anchor="end" >github.com/panzeyu2013</text>
+</svg>

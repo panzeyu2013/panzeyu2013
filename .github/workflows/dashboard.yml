@@ -1,0 +1,45 @@
+name: Dashboard
+
+# 每小时刷新 profile 的 GitHub 数据面板（dashboard/*.svg）。
+# 需要仓库 secret METRICS_TOKEN：一个能读取贡献数据的 GitHub token（read:user 权限即可）。
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/dashboard.mjs"
+      - ".github/workflows/dashboard.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate dashboard SVGs
+        run: node scripts/dashboard.mjs panzeyu2013
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          DASHBOARD_TZ: Asia/Shanghai
+      - name: Commit if changed
+        run: |
+          git add dashboard
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(dashboard): refresh stats [skip ci]"
+          git push

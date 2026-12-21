@@ -5,9 +5,13 @@
 // Node 18+ (global fetch), no dependencies.
 // Layout inspired by github.com/hexwarrior6's profile dashboard.
 
-import { writeFile, mkdir } from "node:fs/promises";
+import { writeFile, mkdir, readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+// Display face for the headline numbers (Sora Bold, SIL OFL 1.1 — see assets/fonts/).
+// Embedded as a data URL because GitHub serves the SVG inside a sandboxed <img>.
+const DISPLAY_FONT = (await readFile(new URL("../assets/fonts/Sora-Bold.woff2", import.meta.url))).toString("base64");
 
 const LOGIN = process.argv[2] || process.env.DASHBOARD_USER || "panzeyu2013";
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -324,6 +328,7 @@ function render(d, t, updated) {
   const fontAttr = "font-family=\"system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif\"";
   const mono = "font-family=\"ui-monospace, SFMono-Regular, Menlo, Consolas, monospace\"";
   const num = "style=\"font-variant-numeric: tabular-nums\"";
+  const display = "font-family=\"'Sora', system-ui, sans-serif\"";
 
   function text(x, y, inner, opt) {
     opt = opt || {};
@@ -340,13 +345,14 @@ function render(d, t, updated) {
 
   o.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" ' + fontAttr + ' role="img" aria-label="' + esc(d.login) + ' GitHub dashboard">');
   o.push('<title>' + esc(d.login) + ' · GitHub dashboard</title>');
+  o.push('<defs><style>@font-face{font-family:"Sora";font-style:normal;font-weight:700;src:url(data:font/woff2;base64,' + DISPLAY_FONT + ') format("woff2");}</style></defs>');
   o.push('<rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="14" fill="' + t.bg + '" stroke="' + t.line + '"/>');
 
-  // Header.
-  o.push('<rect x="24" y="15" width="26" height="26" rx="8" fill="' + t.accent + '"/>');
-  text(37, 34, "T", { size: 16, weight: 700, fill: t.bg, anchor: "middle", extra: mono });
-  text(58, 33, '<tspan font-weight="600" fill="' + t.text + '">' + esc(d.login) + '</tspan><tspan fill="' + t.muted + '">  /  GitHub dashboard</tspan>', { size: 13.5, fill: t.muted });
-  text(FR, 32, "Updated " + updated, { size: 11, fill: t.faint, anchor: "end" });
+  // Header. Everything sits on the header band's centreline (y = 25).
+  o.push('<rect x="24" y="12" width="26" height="26" rx="8" fill="' + t.accent + '"/>');
+  text(37, 30.8, "T", { size: 16, weight: 700, fill: t.bg, anchor: "middle", extra: mono });
+  text(58, 30, '<tspan font-weight="600" fill="' + t.text + '">' + esc(d.login) + '</tspan><tspan fill="' + t.muted + '">  /  GitHub dashboard</tspan>', { size: 13.5, fill: t.muted });
+  text(FR, 29, "Updated " + updated, { size: 11, fill: t.faint, anchor: "end" });
   hline(LX, FR, 50);
   for (const x of [(LR + RX) / 2, (R + FX) / 2]) {
     o.push('<line x1="' + x + '" y1="64" x2="' + x + '" y2="460" stroke="' + t.line + '"/>');
@@ -354,13 +360,13 @@ function render(d, t, updated) {
 
   // ---- Left column: the headline numbers --------------------------------
   text(LX, 76, "Contributions in the past year");
-  text(LX - 1, 118, fmt(d.contributions), { size: 46, weight: 700, fill: t.accent, extra: mono });
+  text(LX - 1, 118, fmt(d.contributions), { size: 46, weight: 700, fill: t.accent, extra: display });
   text(LX, 137, d.activeDays + " active days" + (d.privateCommits > 0 ? " · incl. private" : ""), { fill: t.faint });
 
   [["Current streak", d.streak], ["Longest streak", d.longest]].forEach(([k, v], j) => {
     const y = 84 + j * 34;
     text(LR, y, k, { anchor: "end" });
-    text(LR, y + 18, fmt(v) + '<tspan font-size="11" font-family="system-ui, sans-serif" fill="' + t.faint + '"> d</tspan>', { size: 16.5, fill: t.text, anchor: "end", extra: mono });
+    text(LR, y + 18, fmt(v) + '<tspan font-size="11" font-family="system-ui, sans-serif" fill="' + t.faint + '"> d</tspan>', { size: 16.5, weight: 700, fill: t.text, anchor: "end", extra: display });
   });
   hline(LX, LR, 154);
 
@@ -370,7 +376,7 @@ function render(d, t, updated) {
     const x = LX + col * cw + (col ? 12 : 0), y = 176 + row * 46;
     if (col) o.push('<line x1="' + (LX + col * cw) + '" y1="' + (y - 11) + '" x2="' + (LX + col * cw) + '" y2="' + (y + 20) + '" stroke="' + t.line + '"/>');
     text(x, y, esc(s.label));
-    text(x, y + 20, fmt(s.value), { size: 18.5, fill: t.text, extra: mono + " " + num });
+    text(x, y + 20, fmt(s.value), { size: 18.5, weight: 700, fill: t.text, extra: display });
   });
   hline(LX, LR, 258);
 

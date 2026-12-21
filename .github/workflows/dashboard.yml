@@ -10,7 +10,7 @@ on:
     branches: [main]
     paths:
       - "scripts/dashboard.mjs"
-      - "assets/fonts/**"
+      - "assets/**"
       - ".github/workflows/dashboard.yml"
 
 permissions:

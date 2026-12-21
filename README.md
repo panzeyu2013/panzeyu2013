@@ -1,5 +1,5 @@
 <!--
-  panzeyu2013 / panzeyu2013 · GitHub Profile README · v1.4
+  panzeyu2013 / panzeyu2013 · GitHub Profile README · v1.5
   =========================================================
   使用方法：把本文件内容粘贴到仓库 panzeyu2013/panzeyu2013 的 README.md 并 push。
   后续维护：
@@ -11,6 +11,7 @@
   3. GitHub Stats 数据区：dashboard/ 下明暗两张 SVG 由 scripts/dashboard.mjs 生成，
      GitHub Actions 每小时刷新（需仓库 secret METRICS_TOKEN）。
   4. 数字字体：主数字用 Sora Bold（assets/fonts/，SIL OFL 1.1），由脚本内嵌进 SVG。
+  5. 顶栏头像：assets/avatar.jpg（GitHub 头像），由脚本以 base64 内嵌进 SVG。
 -->
 
 <div align="center">

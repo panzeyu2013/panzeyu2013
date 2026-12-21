@@ -13,6 +13,9 @@ import { fileURLToPath } from "node:url";
 // Embedded as a data URL because GitHub serves the SVG inside a sandboxed <img>.
 const DISPLAY_FONT = (await readFile(new URL("../assets/fonts/Sora-Bold.woff2", import.meta.url))).toString("base64");
 
+// GitHub avatar shown in the top-left badge. Embedded for the same reason as the font.
+const AVATAR = (await readFile(new URL("../assets/avatar.jpg", import.meta.url))).toString("base64");
+
 const LOGIN = process.argv[2] || process.env.DASHBOARD_USER || "panzeyu2013";
 const TOKEN = process.env.GITHUB_TOKEN;
 const TZ = process.env.DASHBOARD_TZ || "Asia/Shanghai";
@@ -326,7 +329,6 @@ function render(d, t, updated) {
   const FX = 600, FR = 816;     // right column: commit clock + fun facts
   const o = [];
   const fontAttr = "font-family=\"system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif\"";
-  const mono = "font-family=\"ui-monospace, SFMono-Regular, Menlo, Consolas, monospace\"";
   const num = "style=\"font-variant-numeric: tabular-nums\"";
   const display = "font-family=\"'Sora', system-ui, sans-serif\"";
 
@@ -345,12 +347,12 @@ function render(d, t, updated) {
 
   o.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" ' + fontAttr + ' role="img" aria-label="' + esc(d.login) + ' GitHub dashboard">');
   o.push('<title>' + esc(d.login) + ' · GitHub dashboard</title>');
-  o.push('<defs><style>@font-face{font-family:"Sora";font-style:normal;font-weight:700;src:url(data:font/woff2;base64,' + DISPLAY_FONT + ') format("woff2");}</style></defs>');
+  o.push('<defs><style>@font-face{font-family:"Sora";font-style:normal;font-weight:700;src:url(data:font/woff2;base64,' + DISPLAY_FONT + ') format("woff2");}</style><clipPath id="avatar-clip"><rect x="24" y="12" width="26" height="26" rx="8"/></clipPath></defs>');
   o.push('<rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="14" fill="' + t.bg + '" stroke="' + t.line + '"/>');
 
   // Header. Everything sits on the header band's centreline (y = 25).
-  o.push('<rect x="24" y="12" width="26" height="26" rx="8" fill="' + t.accent + '"/>');
-  text(37, 30.8, "T", { size: 16, weight: 700, fill: t.bg, anchor: "middle", extra: mono });
+  o.push('<image href="data:image/jpeg;base64,' + AVATAR + '" x="24" y="12" width="26" height="26" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)"/>');
+  o.push('<rect x="24" y="12" width="26" height="26" rx="8" fill="none" stroke="' + t.line + '"/>');
   text(58, 30, '<tspan font-weight="600" fill="' + t.text + '">' + esc(d.login) + '</tspan><tspan fill="' + t.muted + '">  /  GitHub dashboard</tspan>', { size: 13.5, fill: t.muted });
   text(FR, 29, "Updated " + updated, { size: 11, fill: t.faint, anchor: "end" });
   hline(LX, FR, 50);

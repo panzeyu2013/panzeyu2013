@@ -101,17 +101,19 @@
 
 <div align="center">
 
+<a href="https://kunquwiki.tompp.me">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="kunquwiki/kunquwiki-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="kunquwiki/kunquwiki-light.svg" />
   <img src="kunquwiki/kunquwiki-light.svg" width="840" alt="KunquWiki 昆曲百科数据卡片：中英双语简介，以及已发布词条、剧目、人物、院团、演出与热门剧目、活跃城市统计" />
 </picture>
+</a>
 
 <sub>数据来自 [KunquWiki 公开 API](https://kunquwiki.tompp.me/api/stats)，由 [`scripts/kunquwiki.mjs`](scripts/kunquwiki.mjs) 生成，GitHub Actions 每小时自动刷新。</sub>
 
 </div>
 
-- 🔗 https://kunquwiki.tompp.me
+- 🔗 [kunquwiki.tompp.me](https://kunquwiki.tompp.me)
 - 💡 非开源 · 社区协作制 · *Not open source · community-driven*
 
 ---

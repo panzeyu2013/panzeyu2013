@@ -36,6 +36,10 @@ const W = 840;
 const H = 408;
 
 const SORA_B64 = (await readFile(resolve(ROOT, "assets/fonts/Sora-Bold.woff2"))).toString("base64");
+const INTER_B64 = (await readFile(resolve(ROOT, "assets/fonts/kunquwiki/Inter-var.woff2"))).toString("base64");
+const NOTO_SANS_B64 = (await readFile(resolve(ROOT, "assets/fonts/kunquwiki/NotoSansSC-var.woff2"))).toString("base64");
+const NOTO_SERIF_B64 = (await readFile(resolve(ROOT, "assets/fonts/kunquwiki/NotoSerifSC-600.woff2"))).toString("base64");
+const JETBRAINS_MONO_B64 = (await readFile(resolve(ROOT, "assets/fonts/kunquwiki/JetBrainsMono-var.woff2"))).toString("base64");
 
 const THEMES = {
   light: {
@@ -182,18 +186,22 @@ function buildCard(stats, t, updatedAt, heat) {
 
   const css = [
     '@font-face{font-family:"Sora";font-style:normal;font-weight:700;src:url(data:font/woff2;base64,' + SORA_B64 + ') format("woff2");}',
+    '@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,' + INTER_B64 + ') format("woff2");}',
+    '@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:400 600;font-display:swap;src:url(data:font/woff2;base64,' + NOTO_SANS_B64 + ') format("woff2");}',
+    '@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,' + NOTO_SERIF_B64 + ') format("woff2");}',
+    '@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url(data:font/woff2;base64,' + JETBRAINS_MONO_B64 + ') format("woff2");}',
     ".sora{font-family:'Sora',sans-serif;font-weight:700;font-variant-numeric:tabular-nums;}",
-    ".serif{font-family:'Songti SC','Source Han Serif SC','Noto Serif SC','STSong',SimSun,serif;}",
-    ".mono{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;}",
+    ".serif{font-family:'Noto Serif SC','Songti SC','Source Han Serif SC','Noto Serif CJK SC',STSong,SimSun,serif;}",
+    ".mono{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;}",
     ".muted{fill:" + t.muted + ";}",
     ".faint{fill:" + t.faint + ";}",
     ".blue{fill:" + t.blue + ";}",
   ].join("");
 
   const parts = [];
-  parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-labelledby="kw-title kw-desc" font-family="system-ui, -apple-system, \'Segoe UI\', \'PingFang SC\', \'Microsoft YaHei\', sans-serif">');
+  parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-labelledby="kw-title kw-desc" font-family="Inter, Noto Sans SC, system-ui, -apple-system, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">');
   parts.push('<title id="kw-title">KunquWiki · 昆曲百科 — data card</title>');
-  parts.push('<desc id="kw-desc">KunquWiki 昆曲百科的数据卡片：' + fmt(published) + ' 条已发布词条，' + fmt(stats.totalWorks) + ' 部剧目，' + fmt(stats.totalPeople) + ' 位人物，' + fmt(stats.totalTroupes) + ' 家院团，' + fmt(stats.totalUpcomingEvents) + ' 场近期演出，' + fmt(stats.totalHistoricalEvents) + ' 场历史演出。另附近 26 周更新热力图（按已发布条目的最后更新时间统计）。An openly collaborative Kunqu knowledge and performance site.</desc>');
+  parts.push('<desc id="kw-desc">KunquWiki 昆曲百科的数据卡片：' + fmt(published) + ' 条已发布词条，' + fmt(stats.totalWorks) + ' 部剧目，' + fmt(stats.totalPeople) + ' 位人物，' + fmt(stats.totalTroupes) + ' 家院团，' + fmt(stats.totalUpcomingEvents) + ' 场近期演出，' + fmt(stats.totalHistoricalEvents) + ' 场历史演出。另附近 26 周更新热力图。An openly collaborative Kunqu knowledge and performance site.</desc>');
   parts.push("<style>" + css + "</style>");
   parts.push('<rect x="0.5" y="0.5" width="839" height="' + (H - 1) + '" rx="14" fill="' + t.bg + '" stroke="' + t.border + '"/>');
 
@@ -280,8 +288,7 @@ function buildCard(stats, t, updatedAt, heat) {
   }
   parts.push(svgText(lgx + 65, 344, '多', 'font-size="8.5" class="faint"'));
 
-  parts.push(svgText(col3, 362, '按已发布条目的最后更新时间统计，非编辑次数', 'font-size="8.8" class="faint"'));
-  parts.push(svgText(816, 380, 'UPDATED ' + updatedAt + ' ' + TZ_LABEL, 'text-anchor="end" font-size="9" class="mono faint" letter-spacing=".15"'));
+  parts.push(svgText(816, 365, 'UPDATED ' + updatedAt + ' ' + TZ_LABEL, 'text-anchor="end" font-size="9" class="mono faint" letter-spacing=".15"'));
   parts.push("</svg>");
 
   return parts.join("\n") + "\n";

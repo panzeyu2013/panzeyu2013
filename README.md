@@ -12,6 +12,7 @@
      GitHub Actions 每小时刷新（需仓库 secret METRICS_TOKEN）。
   4. 数字字体：主数字用 Sora Bold（assets/fonts/，SIL OFL 1.1），由脚本内嵌进 SVG。
   5. 顶栏头像：assets/avatar.jpg（GitHub 头像），由脚本以 base64 内嵌进 SVG。
+     正文字体：assets/fonts/kunquwiki/ 下的 Inter / Noto Sans SC / Noto Serif SC / JetBrains Mono 子集（OFL），由 kunquwiki 脚本内嵌。
   6. KunquWiki 数据卡：kunquwiki/ 下明暗两张 SVG 由 scripts/kunquwiki.mjs 生成，
      数字来自 /api/stats，26 周更新热力图来自全量 /api/entities；GitHub Actions 每小时 :43 刷新。
 -->

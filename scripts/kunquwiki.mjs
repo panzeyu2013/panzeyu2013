@@ -1,15 +1,20 @@
 // scripts/kunquwiki.mjs
 // Build the KunquWiki data cards (light + dark) for the profile README.
 //
-// Design rule (user-chosen): the card may only show data returned by ONE call to
-//   GET https://kunquwiki.tompp.me/api/stats
-// No entity scans, no contributors endpoint, no event page scraping, no stored history.
+// Data rules:
+//   - The six headline numbers + topWorks come from ONE GET /api/stats.
+//   - The 26-week update heatmap reads updatedAt from the public entity list:
+//     /api/entities?pageSize=100&page=N (32 pages today). It counts last-updated
+//     entries per day, NOT edit events.
+// No contributors endpoint, no event-page scraping, no stored history.
 //
 // Usage: node scripts/kunquwiki.mjs
 // Optional env:
 //   KUNQUWIKI_API_URL       (default: https://kunquwiki.tompp.me/api/stats)
 //   KUNQUWIKI_OUT_DIR       (default: <repo>/kunquwiki)
-//   KUNQUWIKI_SNAPSHOT_FILE (local JSON fixture, skips the single fetch for tests)
+//   KUNQUWIKI_SNAPSHOT_FILE (local /api/stats JSON fixture, skips that fetch for tests)
+//   KUNQUWIKI_ENTITIES_URL  (default: https://kunquwiki.tompp.me/api/entities)
+//   KUNQUWIKI_ENTITIES_FILE (local JSON array fixture for the heatmap)
 //   KUNQUWIKI_TZ            (default: Asia/Shanghai)
 //   KUNQUWIKI_TZ_LABEL      (default: UTC+8)
 //   KUNQUWIKI_NOW           (optional ISO time override for deterministic tests)
@@ -20,6 +25,8 @@ import { dirname, resolve } from "node:path";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const API_URL = process.env.KUNQUWIKI_API_URL || "https://kunquwiki.tompp.me/api/stats";
+const ENTITIES_URL = process.env.KUNQUWIKI_ENTITIES_URL || "https://kunquwiki.tompp.me/api/entities";
+const ENTITIES_FILE = process.env.KUNQUWIKI_ENTITIES_FILE || "";
 const OUT_DIR = process.env.KUNQUWIKI_OUT_DIR || resolve(ROOT, "kunquwiki");
 const TZ = process.env.KUNQUWIKI_TZ || "Asia/Shanghai";
 const TZ_LABEL = process.env.KUNQUWIKI_TZ_LABEL || "UTC+8";
@@ -35,11 +42,13 @@ const THEMES = {
     bg: "#ffffff", border: "#d8dee4", text: "#1f2328", muted: "#59636e", faint: "#818b98",
     line: "#d8dee4", track: "#eaeef2", blue: "#0969da", blueSoft: "#8cc0f4",
     blueWash: "#ddf4ff", soft: "#f6f8fa", accent: "#7e2c24",
+    heat: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
   },
   dark: {
     bg: "#0d1117", border: "#30363d", text: "#e6edf3", muted: "#8b949e", faint: "#6e7681",
     line: "#30363d", track: "#21262d", blue: "#58a6ff", blueSoft: "#1f6feb",
     blueWash: "#1f6feb", soft: "#161b22", accent: "#7e2c24",
+    heat: ["#21262d", "#0e4429", "#006d32", "#26a641", "#39d353"],
   },
 };
 
@@ -77,13 +86,88 @@ function validate(stats) {
     if (!isCount(stats[key])) fail("missing/invalid number: " + key + " = " + JSON.stringify(stats[key]));
   }
   if (!Array.isArray(stats.topWorks) || stats.topWorks.length === 0) fail("missing topWorks");
-  if (!Array.isArray(stats.topCities) || stats.topCities.length === 0) fail("missing topCities");
   for (const item of stats.topWorks) {
     if (typeof item.title !== "string" || !isCount(item.count)) fail("invalid topWorks item");
   }
-  for (const item of stats.topCities) {
-    if (typeof item.city !== "string" || !isCount(item.count)) fail("invalid topCities item");
+}
+
+// --- heatmap data: all-published entity scan (single endpoint, several pages) -----
+const dayFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+
+function dayKeyInTz(iso) {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return "";
+  return dayFmt.format(new Date(t));
+}
+
+const ENTITY_PAGE_SIZE = 100;
+
+async function fetchAllEntities() {
+  const join = ENTITIES_URL.indexOf("?") >= 0 ? "&" : "?";
+  const headers = { accept: "application/json", "user-agent": "panzeyu2013-profile-kunquwiki/1.0" };
+  const firstRes = await fetch(ENTITIES_URL + join + "page=1&pageSize=" + ENTITY_PAGE_SIZE, {
+    headers, signal: AbortSignal.timeout(20000),
+  });
+  if (!firstRes.ok) fail("entities HTTP " + firstRes.status + " from " + ENTITIES_URL);
+  const first = await firstRes.json();
+  if (!Array.isArray(first.items) || !isCount(first.total)) fail("invalid entities response");
+  const pageCount = Math.ceil(first.total / Number(first.pageSize || ENTITY_PAGE_SIZE));
+  if (!Number.isFinite(pageCount) || pageCount < 1 || pageCount > 200) fail("unexpected entities page count: " + pageCount);
+
+  const byId = new Map();
+  function take(item) {
+    if (!item || typeof item !== "object" || typeof item.updatedAt !== "string") fail("invalid entity item");
+    if (!dayKeyInTz(item.updatedAt)) fail("invalid updatedAt: " + item.updatedAt);
+    byId.set(item.id || (item.slug + "|" + item.updatedAt), item);
   }
+  first.items.forEach(take);
+  for (let page = 2; page <= pageCount; page++) {
+    const res = await fetch(ENTITIES_URL + join + "page=" + page + "&pageSize=" + ENTITY_PAGE_SIZE, {
+      headers, signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) fail("entities HTTP " + res.status + " on page " + page);
+    const j = await res.json();
+    if (!Array.isArray(j.items) || j.items.length === 0) fail("empty entities page " + page);
+    j.items.forEach(take);
+  }
+  console.log("kunquwiki: entities: " + byId.size + " items across " + pageCount + " pages");
+  return Array.from(byId.values());
+}
+
+function buildHeatmap(entities, endDate) {
+  const counts = new Map();
+  for (const e of entities) {
+    const d = dayKeyInTz(e.updatedAt);
+    counts.set(d, (counts.get(d) || 0) + 1);
+  }
+  const end = new Date(endDate + "T00:00:00Z");
+  if (Number.isNaN(end.getTime())) fail("invalid heatmap end date: " + endDate);
+  const dow = (end.getUTCDay() + 6) % 7; // Monday = 0
+  const start = new Date(end);
+  start.setUTCDate(end.getUTCDate() - dow - 25 * 7);
+
+  const columns = [];
+  let activeDays = 0, totalCount = 0, maxCount = 0;
+  for (let c = 0; c < 26; c++) {
+    const col = [];
+    for (let r = 0; r < 7; r++) {
+      const dd = new Date(start);
+      dd.setUTCDate(start.getUTCDate() + c * 7 + r);
+      const key = dd.toISOString().slice(0, 10);
+      const future = dd > end;
+      let count = 0, level = -1;
+      if (!future) {
+        count = counts.get(key) || 0;
+        level = count === 0 ? 0 : count < 5 ? 1 : count < 20 ? 2 : count < 60 ? 3 : 4;
+        if (count > 0) activeDays++;
+        totalCount += count;
+        if (count > maxCount) maxCount = count;
+      }
+      col.push({ date: key, count: count, level: level, future: future });
+    }
+    columns.push(col);
+  }
+  return { weeks: 26, columns: columns, activeDays: activeDays, totalCount: totalCount, maxCount: maxCount };
 }
 
 // Build a mixed zh/en definition list as JS strings (kept small and readable).
@@ -91,10 +175,9 @@ function svgText(x, y, html, attrs) {
   return '<text x="' + x + '" y="' + y + '"' + (attrs ? " " + attrs : "") + ">" + html + "</text>";
 }
 
-function buildCard(stats, t, updatedAt) {
+function buildCard(stats, t, updatedAt, heat) {
   const published = stats.totalPublishedEntries;
   const works = stats.topWorks.slice(0, 10);
-  const cities = stats.topCities.slice(0, 8);
   const workMax = Math.max.apply(null, works.map(function (w) { return w.count; }).concat([1]));
 
   const css = [
@@ -110,7 +193,7 @@ function buildCard(stats, t, updatedAt) {
   const parts = [];
   parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-labelledby="kw-title kw-desc" font-family="system-ui, -apple-system, \'Segoe UI\', \'PingFang SC\', \'Microsoft YaHei\', sans-serif">');
   parts.push('<title id="kw-title">KunquWiki · 昆曲百科 — data card</title>');
-  parts.push('<desc id="kw-desc">KunquWiki 昆曲百科的数据卡片：' + fmt(published) + ' 条已发布词条，' + fmt(stats.totalWorks) + ' 部剧目，' + fmt(stats.totalPeople) + ' 位人物，' + fmt(stats.totalTroupes) + ' 家院团，' + fmt(stats.totalUpcomingEvents) + ' 场近期演出，' + fmt(stats.totalHistoricalEvents) + ' 场历史演出。An openly collaborative Kunqu knowledge and performance site.</desc>');
+  parts.push('<desc id="kw-desc">KunquWiki 昆曲百科的数据卡片：' + fmt(published) + ' 条已发布词条，' + fmt(stats.totalWorks) + ' 部剧目，' + fmt(stats.totalPeople) + ' 位人物，' + fmt(stats.totalTroupes) + ' 家院团，' + fmt(stats.totalUpcomingEvents) + ' 场近期演出，' + fmt(stats.totalHistoricalEvents) + ' 场历史演出。另附近 26 周更新热力图（按已发布条目的最后更新时间统计）。An openly collaborative Kunqu knowledge and performance site.</desc>');
   parts.push("<style>" + css + "</style>");
   parts.push('<rect x="0.5" y="0.5" width="839" height="' + (H - 1) + '" rx="14" fill="' + t.bg + '" stroke="' + t.border + '"/>');
 
@@ -169,21 +252,39 @@ function buildCard(stats, t, updatedAt) {
     parts.push('<rect x="' + cx + '" y="' + (base + 5) + '" width="' + Math.max(4, Math.round(cw * w.count / workMax * 100) / 100) + '" height="4" rx="2" fill="' + (i === 0 ? t.blue : t.blueSoft) + '"/>');
   }
 
-  // --- right: top cities (simple list, like the previous data panel) ------
+  // --- right: 26-week update heatmap (replaces the old 活跃城市 block) ----
   const col3 = 558, col3r = 816;
   parts.push('<line x1="546" y1="232" x2="546" y2="404" stroke="' + t.line + '" stroke-width="1"/>');
-  parts.push(svgText(col3, 242, '活跃城市', 'font-size="12" font-weight="600" fill="' + t.text + '"'));
-  parts.push(svgText(col3r, 242, 'TOP 8 · CITIES', 'text-anchor="end" font-size="8.5" class="mono faint" letter-spacing=".4"'));
-  for (let i = 0; i < cities.length; i++) {
-    const c = cities[i];
-    const base = 263 + i * 20;
-    parts.push(svgText(col3, base, esc(c.city), 'font-size="12.2" fill="' + t.text + '"'));
-    parts.push(svgText(col3r, base, '<tspan class="sora" font-size="11" fill="' + t.text + '">' + fmt(c.count) + '</tspan><tspan font-size="10" class="muted"> 场</tspan>', 'text-anchor="end"'));
+  parts.push(svgText(col3, 242, '更新热力图', 'font-size="12" font-weight="600" fill="' + t.text + '"'));
+  parts.push(svgText(col3r, 242, '近 26 周', 'text-anchor="end" font-size="8.5" class="mono faint" letter-spacing=".4"'));
+
+  const heatCell = 8, heatGap = 2, heatTop = 254;
+  const heatRects = [];
+  for (let c = 0; c < heat.columns.length; c++) {
+    for (let r = 0; r < 7; r++) {
+      const cell = heat.columns[c][r];
+      if (cell.future) continue;
+      heatRects.push('<rect x="' + (col3 + c * (heatCell + heatGap)) + '" y="' + (heatTop + r * (heatCell + heatGap)) + '" width="' + heatCell + '" height="' + heatCell + '" rx="2" fill="' + t.heat[cell.level] + '"/>');
+    }
   }
+  parts.push('<g aria-hidden="true">' + heatRects.join("") + '</g>');
+
+  parts.push(svgText(col3, 344,
+    '<tspan class="sora" font-size="11" fill="' + t.text + '">' + fmt(heat.activeDays) + '</tspan> 天有更新 · <tspan class="sora" font-size="11" fill="' + t.text + '">' + fmt(heat.totalCount) + '</tspan> 条',
+    'font-size="10.5" class="muted"'));
+
+  const lgx = 741;
+  parts.push(svgText(lgx, 344, '少', 'font-size="8.5" class="faint"'));
+  for (let i = 0; i < 5; i++) {
+    parts.push('<rect x="' + (lgx + 12 + i * 10) + '" y="337" width="8" height="8" rx="2" fill="' + t.heat[i] + '"/>');
+  }
+  parts.push(svgText(lgx + 65, 344, '多', 'font-size="8.5" class="faint"'));
+
+  parts.push(svgText(col3, 362, '按已发布条目的最后更新时间统计，非编辑次数', 'font-size="8.8" class="faint"'));
 
   // --- footer -------------------------------------------------------------
   parts.push('<line x1="24" y1="415" x2="816" y2="415" stroke="' + t.line + '" stroke-width="1"/>');
-  parts.push(svgText(24, 432, '数据源 kunquwiki.tompp.me/api/stats · 公开 API · 每小时自动刷新', 'font-size="9.5" class="faint"'));
+  parts.push(svgText(24, 432, '数据源 kunquwiki.tompp.me · /api/stats + /api/entities · 每小时自动刷新', 'font-size="9.5" class="faint"'));
   parts.push(svgText(816, 432, 'UPDATED ' + updatedAt + ' ' + TZ_LABEL, 'text-anchor="end" font-size="9" class="mono faint" letter-spacing=".15"'));
   parts.push("</svg>");
 
@@ -210,11 +311,22 @@ const now = process.env.KUNQUWIKI_NOW ? new Date(process.env.KUNQUWIKI_NOW) : ne
 if (Number.isNaN(now.getTime())) fail("invalid KUNQUWIKI_NOW");
 const updatedAt = parseTime(now);
 
+let entities;
+if (ENTITIES_FILE) {
+  entities = JSON.parse(await readFile(ENTITIES_FILE, "utf8"));
+  if (!Array.isArray(entities)) fail("KUNQUWIKI_ENTITIES_FILE is not a JSON array");
+  console.log("kunquwiki: entities fixture = " + ENTITIES_FILE);
+} else {
+  entities = await fetchAllEntities();
+}
+const heat = buildHeatmap(entities, updatedAt);
+console.log("kunquwiki: heatmap = " + heat.activeDays + " active days, " + heat.totalCount + " updates in 26 weeks");
+
 await mkdir(OUT_DIR, { recursive: true });
 for (const name of ["light", "dark"]) {
-  const svg = buildCard(stats, THEMES[name], updatedAt);
+  const svg = buildCard(stats, THEMES[name], updatedAt, heat);
   await writeFile(resolve(OUT_DIR, "kunquwiki-" + name + ".svg"), svg, "utf8");
   console.log("kunquwiki: wrote kunquwiki-" + name + ".svg (" + svg.length + " bytes)");
 }
-console.log("kunquwiki: source = " + sourceLabel);
+console.log("kunquwiki: stats source = " + sourceLabel);
 console.log("kunquwiki: published = " + stats.totalPublishedEntries + ", works = " + stats.totalWorks + ", people = " + stats.totalPeople + ", troupes = " + stats.totalTroupes);

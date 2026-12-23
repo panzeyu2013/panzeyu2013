@@ -13,7 +13,7 @@
   4. 数字字体：主数字用 Sora Bold（assets/fonts/，SIL OFL 1.1），由脚本内嵌进 SVG。
   5. 顶栏头像：assets/avatar.jpg（GitHub 头像），由脚本以 base64 内嵌进 SVG。
   6. KunquWiki 数据卡：kunquwiki/ 下明暗两张 SVG 由 scripts/kunquwiki.mjs 生成，
-     只读一次 GET https://kunquwiki.tompp.me/api/stats 的数据；GitHub Actions 每小时 :43 刷新（无需额外 secret）。
+     数字来自 /api/stats，26 周更新热力图来自全量 /api/entities；GitHub Actions 每小时 :43 刷新。
 -->
 
 <div align="center">
@@ -94,27 +94,17 @@
 
 ## 🎭 KunquWiki · 昆曲百科
 
-> 昆曲，百戏之祖 —— 中国最典雅的戏曲声腔之一。
-> *Kunqu, "the ancestor of a hundred operas" — China's most refined opera style.*
-
-一个**公开可协作**的昆曲知识与演出信息站：剧目、人物、院团、剧场、演出记录。所有编辑以提案形式提交、经审核后发布，力求开放、透明、可追溯。· *An openly collaborative Kunqu knowledge & performance site — every edit proposed, reviewed, then published; open and traceable.*
-
 <div align="center">
 
 <a href="https://kunquwiki.tompp.me">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="kunquwiki/kunquwiki-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="kunquwiki/kunquwiki-light.svg" />
-  <img src="kunquwiki/kunquwiki-light.svg" width="840" alt="KunquWiki 昆曲百科数据卡片：中英双语简介，以及已发布词条、剧目、人物、院团、演出与热门剧目、活跃城市统计" />
+  <img src="kunquwiki/kunquwiki-light.svg" width="840" alt="KunquWiki 昆曲百科数据卡片：中英双语简介，以及已发布词条、剧目、人物、院团、演出、热门剧目与近 26 周更新热力图" />
 </picture>
 </a>
 
-<sub>数据来自 [KunquWiki 公开 API](https://kunquwiki.tompp.me/api/stats)，由 [`scripts/kunquwiki.mjs`](scripts/kunquwiki.mjs) 生成，GitHub Actions 每小时自动刷新。</sub>
-
 </div>
-
-- 🔗 [kunquwiki.tompp.me](https://kunquwiki.tompp.me)
-- 💡 非开源 · 社区协作制 · *Not open source · community-driven*
 
 ---
 

@@ -33,7 +33,7 @@ const TZ_LABEL = process.env.KUNQUWIKI_TZ_LABEL || "UTC+8";
 const SNAPSHOT_FILE = process.env.KUNQUWIKI_SNAPSHOT_FILE || "";
 const SITE_URL = "https://kunquwiki.tompp.me";
 const W = 840;
-const H = 408;
+const H = 416;
 
 const SORA_B64 = (await readFile(resolve(ROOT, "assets/fonts/Sora-Bold.woff2"))).toString("base64");
 const INTER_B64 = (await readFile(resolve(ROOT, "assets/fonts/kunquwiki/Inter-var.woff2"))).toString("base64");
@@ -209,7 +209,6 @@ function buildCard(stats, t, updatedAt, heat) {
   parts.push(svgText(24, 26, '<tspan class="sora" font-size="10.5" letter-spacing="1.35">KUNQUWIKI</tspan><tspan font-size="11.2" class="muted"> · 昆曲百科</tspan>', 'fill="' + t.text + '"'));
   parts.push('<a href="' + SITE_URL + '" target="_blank" rel="noopener noreferrer">' +
     svgText(816, 26, 'kunquwiki.tompp.me ↗', 'text-anchor="end" font-size="11" fill="' + t.blue + '" text-decoration="underline"') + '</a>');
-  parts.push(svgText(816, 42, '非开源 · 社区协作制 · Not open source', 'text-anchor="end" font-size="10" class="muted"'));
 
   // --- bilingual introduction ---------------------------------------------
   parts.push(svgText(24, 55, '昆曲，百戏之祖。', 'class="serif" font-size="24" font-weight="600" fill="' + t.text + '"'));
@@ -288,7 +287,7 @@ function buildCard(stats, t, updatedAt, heat) {
   }
   parts.push(svgText(lgx + 65, 344, '多', 'font-size="8.5" class="faint"'));
 
-  parts.push(svgText(816, 365, 'UPDATED ' + updatedAt + ' ' + TZ_LABEL, 'text-anchor="end" font-size="9" class="mono faint" letter-spacing=".15"'));
+  parts.push(svgText(816, 400, 'UPDATED ' + updatedAt + ' ' + TZ_LABEL, 'text-anchor="end" font-size="9" class="mono faint" letter-spacing=".15"'));
   parts.push("</svg>");
 
   return parts.join("\n") + "\n";

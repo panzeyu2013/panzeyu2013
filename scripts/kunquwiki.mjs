@@ -33,7 +33,7 @@ const TZ_LABEL = process.env.KUNQUWIKI_TZ_LABEL || "UTC+8";
 const SNAPSHOT_FILE = process.env.KUNQUWIKI_SNAPSHOT_FILE || "";
 const SITE_URL = "https://kunquwiki.tompp.me";
 const W = 840;
-const H = 448;
+const H = 408;
 
 const SORA_B64 = (await readFile(resolve(ROOT, "assets/fonts/Sora-Bold.woff2"))).toString("base64");
 
@@ -281,11 +281,7 @@ function buildCard(stats, t, updatedAt, heat) {
   parts.push(svgText(lgx + 65, 344, '多', 'font-size="8.5" class="faint"'));
 
   parts.push(svgText(col3, 362, '按已发布条目的最后更新时间统计，非编辑次数', 'font-size="8.8" class="faint"'));
-
-  // --- footer -------------------------------------------------------------
-  parts.push('<line x1="24" y1="415" x2="816" y2="415" stroke="' + t.line + '" stroke-width="1"/>');
-  parts.push(svgText(24, 432, '数据源 kunquwiki.tompp.me · /api/stats + /api/entities · 每小时自动刷新', 'font-size="9.5" class="faint"'));
-  parts.push(svgText(816, 432, 'UPDATED ' + updatedAt + ' ' + TZ_LABEL, 'text-anchor="end" font-size="9" class="mono faint" letter-spacing=".15"'));
+  parts.push(svgText(816, 380, 'UPDATED ' + updatedAt + ' ' + TZ_LABEL, 'text-anchor="end" font-size="9" class="mono faint" letter-spacing=".15"'));
   parts.push("</svg>");
 
   return parts.join("\n") + "\n";

@@ -209,6 +209,7 @@ function buildCard(stats, t, updatedAt, heat) {
   parts.push(svgText(24, 26, '<tspan class="sora" font-size="10.5" letter-spacing="1.35">KUNQUWIKI</tspan><tspan font-size="11.2" class="muted"> · 昆曲百科</tspan>', 'fill="' + t.text + '"'));
   parts.push('<a href="' + SITE_URL + '" target="_blank" rel="noopener noreferrer">' +
     svgText(816, 26, 'kunquwiki.tompp.me ↗', 'text-anchor="end" font-size="11" fill="' + t.blue + '" text-decoration="underline"') + '</a>');
+  parts.push(svgText(816, 42, '社区协作制', 'text-anchor="end" font-size="10" class="muted"'));
 
   // --- bilingual introduction ---------------------------------------------
   parts.push(svgText(24, 55, '昆曲，百戏之祖。', 'class="serif" font-size="24" font-weight="600" fill="' + t.text + '"'));

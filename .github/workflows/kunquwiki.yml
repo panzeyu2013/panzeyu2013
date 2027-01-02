@@ -1,10 +1,10 @@
 name: KunquWiki stats
 
-# 每小时刷新 KunquWiki 数据卡片（kunquwiki/kunquwiki-{light,dark}.svg）。
+# 每 12 小时刷新 KunquWiki 数据卡片（kunquwiki/kunquwiki-{light,dark}.svg）。
 # 只请求一次公开接口 https://kunquwiki.tompp.me/api/stats，不需要任何 secret。
 on:
   schedule:
-    - cron: "43 * * * *"
+    - cron: "43 */12 * * *"
   workflow_dispatch:
   push:
     branches: [main]
